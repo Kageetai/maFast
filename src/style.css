@@ -1,14 +1,53 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #172f29;
-  background: #f6f7f1;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--page);
   font-synthesis: none;
+  --page: #f6f7f1;
   --ink: #172f29;
   --muted: #4b6258;
   --forest: #215441;
   --line: #dce5db;
   --surface: #fff;
+  --inset: #f1f5ee;
   --accent: #6ea482;
+  --goal-accent: #4d8766;
+  --dial-track: #e3ebe1;
+  --focus: #287456;
+  --mark-stroke: #e2eedf;
+  --card-shadow: #172f2908;
+  --button-text: #fff;
+  --button-hover: #193f32;
+  --control-border: #b9cbbd;
+  --error-text: #9c2929;
+  --error-border: #eed1cf;
+  --error-surface: #fff3f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #141816;
+    --ink: #eef2ef;
+    --muted: #b3bfb7;
+    --forest: #9bceb0;
+    --line: #38443d;
+    --surface: #1e2521;
+    --inset: #29332d;
+    --accent: #79b491;
+    --goal-accent: #a7d8b8;
+    --dial-track: #39463e;
+    --focus: #a7d8b8;
+    --mark-stroke: #172f29;
+    --card-shadow: #0003;
+    --button-text: #172f29;
+    --button-hover: #b4dfc4;
+    --control-border: #718578;
+    --error-text: #ffb4ad;
+    --error-border: #80524e;
+    --error-surface: #392624;
+  }
 }
 
 *,
@@ -35,7 +74,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #287456;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -79,7 +118,7 @@ h1:focus {
   content: '';
   width: 15px;
   height: 15px;
-  border: 2px solid #e2eedf;
+  border: 2px solid var(--mark-stroke);
   border-top-color: transparent;
   border-radius: 50%;
   transform: rotate(-35deg);
@@ -125,7 +164,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--surface);
-  box-shadow: 0 8px 24px #172f2908;
+  box-shadow: 0 8px 24px var(--card-shadow);
 }
 
 .timer-status {
@@ -154,11 +193,11 @@ h1 {
   margin: 20px auto 24px;
   padding: 10px;
   border-radius: 50%;
-  background: conic-gradient(var(--accent) var(--progress), #e3ebe1 0);
+  background: conic-gradient(var(--accent) var(--progress), var(--dial-track) 0);
 }
 
 .goal-reached {
-  --accent: #4d8766;
+  --accent: var(--goal-accent);
 }
 
 .dial-inner {
@@ -204,7 +243,7 @@ h1 {
   margin: 0 0 16px;
   padding: 14px;
   border-radius: 14px;
-  background: #f1f5ee;
+  background: var(--inset);
 }
 
 .suggestion {
@@ -234,16 +273,16 @@ h1 {
 .primary-button {
   border: 1px solid transparent;
   background: var(--forest);
-  color: white;
+  color: var(--button-text);
 }
 
 .primary-button:hover {
-  background: #193f32;
+  background: var(--button-hover);
 }
 
 .header-button:hover,
 .secondary-button:hover {
-  background: #f1f5ee;
+  background: var(--inset);
 }
 
 .wide {
@@ -284,7 +323,7 @@ select {
   min-height: 44px;
   max-width: 100%;
   padding: 6px 9px;
-  border: 1px solid #b9cbbd;
+  border: 1px solid var(--control-border);
   border-radius: 9px;
   background: var(--surface);
 }
@@ -304,15 +343,15 @@ select {
 
 .error {
   margin: 0 0 12px;
-  color: #9c2929;
+  color: var(--error-text);
   font-size: 0.9rem;
 }
 
 .surface-error {
   padding: 10px 12px;
-  border: 1px solid #eed1cf;
+  border: 1px solid var(--error-border);
   border-radius: 10px;
-  background: #fff3f1;
+  background: var(--error-surface);
 }
 
 .duration-row,
