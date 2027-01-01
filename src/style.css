@@ -1,0 +1,351 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172f29;
+  background: #f6f7f1;
+  font-synthesis: none;
+  --ink: #172f29;
+  --muted: #4b6258;
+  --forest: #215441;
+  --line: #dce5db;
+  --surface: #fff;
+  --accent: #6ea482;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #287456;
+  outline-offset: 3px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+.shell {
+  width: min(100% - 32px, 460px);
+  margin: 0 auto;
+  padding: 18px 0 32px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.app-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--forest);
+}
+
+.app-mark::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  border: 2px solid #e2eedf;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+
+.header-button,
+.secondary-button {
+  background: var(--surface);
+  color: var(--forest);
+  border: 1px solid var(--line);
+}
+
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.calendar-mark {
+  width: 15px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-top-width: 4px;
+  border-radius: 3px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 7vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.timer-card,
+.schedule-card {
+  padding: clamp(16px, 5vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #172f2908;
+}
+
+.timer-status {
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--forest);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.timer-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dial {
+  display: grid;
+  place-items: center;
+  width: min(100%, 236px);
+  aspect-ratio: 1;
+  margin: 20px auto 24px;
+  padding: 10px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--progress), #e3ebe1 0);
+}
+
+.goal-reached {
+  --accent: #4d8766;
+}
+
+.dial-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  text-align: center;
+}
+
+.dial-label,
+.dial-detail {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.dial-detail {
+  max-width: 90%;
+}
+
+.dial-value {
+  font-size: clamp(1.7rem, 8.5vw, 2.95rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.13;
+}
+
+.dial-unit {
+  font-size: 0.52em;
+  font-weight: 650;
+}
+
+.timer-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f1f5ee;
+}
+
+.suggestion {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.timer-details dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.timer-details dd {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  font-weight: 700;
+}
+
+.primary-button {
+  border: 1px solid transparent;
+  background: var(--forest);
+  color: white;
+}
+
+.primary-button:hover {
+  background: #193f32;
+}
+
+.header-button:hover,
+.secondary-button:hover {
+  background: #f1f5ee;
+}
+
+.wide {
+  width: 100%;
+}
+
+.edit-button {
+  display: block;
+  min-height: 44px;
+  margin: 4px auto -6px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--forest);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.completed {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+
+.start-editor label,
+.duration-row label,
+legend {
+  font-weight: 700;
+}
+
+input,
+select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #b9cbbd;
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.start-editor input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin: 8px 0 12px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 8px;
+}
+
+.error {
+  margin: 0 0 12px;
+  color: #9c2929;
+  font-size: 0.9rem;
+}
+
+.surface-error {
+  padding: 10px 12px;
+  border: 1px solid #eed1cf;
+  border-radius: 10px;
+  background: #fff3f1;
+}
+
+.duration-row,
+.schedule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.duration-row p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.schedule-card fieldset {
+  min-inline-size: 0;
+  margin: 22px 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.schedule-card legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.schedule-row {
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule-row label {
+  font-size: 0.95rem;
+}
